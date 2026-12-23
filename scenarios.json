@@ -1,0 +1,36 @@
+{
+  "ot-outside": {"expected": ["OT_CONFIG"], "source": "engineering", "events": [
+    [0, "maintenance", "config_change", "success", {"change": "limite fictício de alarme"}]
+  ]},
+  "ot-approved": {"expected": [], "source": "engineering", "events": [
+    [3600, "maintenance", "config_change", "success", {"change": "limite fictício de alarme"}]
+  ]},
+  "auth-chain": {"expected": ["AUTH_CHAIN"], "source": "auth", "events": [
+    [300, "auth", "login", "success", {"account": "operador.lab"}],
+    [0, "auth", "login", "failure", {"account": "operador.lab"}],
+    [90, "auth", "login", "failure", {"account": "operador.lab"}],
+    [100, "auth", "login", "failure", {"account": "operador.lab"}],
+    [310, "system", "service_started", "success", {}]
+  ]},
+  "auth-control": {"expected": [], "source": "auth", "events": [
+    [301, "auth", "login", "success", {"account": "operador.lab"}],
+    [0, "auth", "login", "failure", {"account": "operador.lab"}],
+    [90, "auth", "login", "failure", {"account": "operador.lab"}],
+    [100, "auth", "login", "failure", {"account": "operador.lab"}]
+  ]},
+  "flow-policy": {"expected": ["ZONE_FLOW"], "source": "auth", "events": [
+    [0, "network", "observe_flow", "observed", {"destination": "plc-01"}]
+  ]},
+  "flow-approved": {"expected": [], "source": "supervision", "events": [
+    [0, "network", "observe_flow", "observed", {"destination": "plc-01"}],
+    [2, "supervision", "process_sample", "observed", {"state": "normal"}]
+  ]},
+  "health-gap": {"expected": ["SOURCE_GAP"], "source": "cell", "events": [
+    [0, "health", "heartbeat", "success", {}]
+  ]},
+  "health-control": {"expected": [], "source": "supervision", "events": [
+    [0, "health", "heartbeat", "success", {}],
+    [7, "health", "heartbeat", "success", {}],
+    [11, "health", "exercise_end", "success", {}]
+  ]}
+}

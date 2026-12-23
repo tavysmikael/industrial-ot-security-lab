@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "corp-01": {"zone": "TI", "criticality": "medium", "role": "servidor corporativo"},
+    "eng-01": {"zone": "Supervisão OT", "criticality": "high", "role": "estação de engenharia"},
+    "hmi-01": {"zone": "Supervisão OT", "criticality": "high", "role": "supervisão industrial"},
+    "plc-01": {"zone": "Célula industrial", "criticality": "critical", "role": "CLP virtual"}
+  },
+  "sources": {"auth": "corp-01", "engineering": "eng-01", "supervision": "hmi-01", "cell": "plc-01"},
+  "maintenance": [
+    {"asset": "eng-01", "start": "2026-01-15T12:00:00Z", "end": "2026-01-15T13:00:00Z", "ticket": "LAB-42"}
+  ],
+  "allowed_flows": [["hmi-01", "plc-01"]]
+}

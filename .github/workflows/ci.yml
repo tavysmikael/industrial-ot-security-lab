@@ -1,0 +1,22 @@
+name: Validate lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.11'
+      - run: pip install ruff==0.15.7
+      - run: ruff check .
+      - run: python -m unittest -v
+      - run: docker compose config --quiet
+      - run: docker compose up -d --build --wait
+      - run: python lab.py integration
+      - if: failure()
+        run: docker compose logs
+      - if: always()
+        run: docker compose down -v
