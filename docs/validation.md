@@ -8,7 +8,7 @@
 - Execução `portfolio`: **8/8 cenários HTTP** com o resultado esperado, incluindo quatro controles;
   18 eventos únicos, quatro alertas, caso aberto e encerrado em dry run. A consulta ao
   HTML confirmou que os alertas estavam no painel. A [captura](painel.png) é do painel real.
-- `OT_CONFIG`: **0,536 ms**; `AUTH_CHAIN`: **0,101 ms**; `ZONE_FLOW`: **0,145 ms**.
+- `OT_CONFIG`: **0,536 ms**; `AUTH_CHAIN`: **0,145 ms**; `ZONE_FLOW`: **0,101 ms**.
   Medição interna entre o recebimento do evento que completou a regra e a geração
   do alerta; não inclui a ida e volta HTTP, a renderização ou o commit do SQLite.
   O P95 por posto mais próximo foi 0,536 ms (n=3, equivale ao máximo). Não é benchmark.
@@ -18,7 +18,7 @@
 - Uma amostra de `docker stats --no-stream` após o primeiro smoke observou **0,24% CPU
   e 15,05 MiB RAM**. Limites configurados: 1 CPU e 256 MiB. A imagem observada
   tinha aproximadamente **201 MB** de uso em disco, incluindo camadas, e **43,1 MB**
-  de conteúdo segundo o Docker. O volume SQLite cresce com a retenção; não há
+  de conteúdo segundo o Docker. O SQLite ocupava 80 KiB após os ensaios locais; o volume cresce com a retenção; não há
   expurgo automático. Essas medidas não incluem o custo da VM Docker.
 
 ## CI e revisão
